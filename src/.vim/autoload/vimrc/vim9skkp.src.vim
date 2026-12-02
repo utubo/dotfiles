@@ -13,7 +13,7 @@ g:vim9skkp = get(g:, 'vim9skkp', {})->extend({
 		predict: ["\<C-n>"],
 	   alphabet: "\<C-l>",
 	},
-	mode_display: 'popup',
+	mode_display: 'cursor',
 	sticky_lock: true,
 	predict: false,
 	abbr_with_shift: true,
