@@ -84,6 +84,7 @@ enddef
 
 export def SetCmdlineForAmend()
 	au SafeState * ++once setcmdline($'GitAmend {GetLastCommitMessage()}')
+	feedkeys(':', 'n')
 enddef
 
 export def Sync()
