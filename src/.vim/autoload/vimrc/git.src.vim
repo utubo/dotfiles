@@ -96,24 +96,27 @@ export def ShowMenu()
 		{ shortcut: 'u', label: 'Git pull' },
 		{ shortcut: 'a', label: 'GitAdd -A' },
 		{ shortcut: 'c', label: 'GitCommit', feedkeys: "GitCommit \<Tab>" },
-		{ shortcut: 'A', label: 'Amend', feedkeys: "\<Cmd>call vimrc#git#SetCmdlineForAmend()\<CR>" },
+		{ shortcut: 'A', label: 'Amend', fn: SetCmdlineForAmend },
 		{ shortcut: 'p', label: 'GitPush origin HEAD', wantenter: true},
 		{ shortcut: 't', label: 'GitTagPush', feedkeys: 'GitTagPush ' },
 		{ shortcut: 'l', label: 'Git log' },
 		{ shortcut: 's', label: 'Git status' },
 		{ shortcut: 'v', label: 'Gvdiffsplit' },
 		{ shortcut: 'd', label: 'Gdiffsplit' },
+		{ shortcut: 'D', label: 'Popselect diff files', fn: PopSelectDiffFiles },
 		{ shortcut: 'C', label: 'Git checkout %' },
 		{ shortcut: 'S', label: 'Git restore -staged', feedkeys: 'Git restore -staged ' },
 		{ shortcut: 'r', label: 'Git reset --soft', wantenter: true},
 		{ shortcut: 'R', label: 'Git reset --hard', wantenter: true},
-		{ shortcut: 'y', label: 'Sync', feedkeys: "\<Cmd>call vimrc#git#Sync()\<CR>\<CR>" },
+		{ shortcut: 'y', label: 'Sync', fn: Sync },
 	], {
 		oncomplete: (item) => {
 			if item->has_key('feedkeys')
 				feedkeys($":\<C-u>{item.feedkeys}")
 			elseif item->has_key('wantenter')
 				feedkeys($":\<C-u>{item.label}")
+			elseif item->has_key('fn')
+				call item.fn()
 			else
 				feedkeys($":\<C-u>{item.label}\<CR>")
 			endif
@@ -122,6 +125,22 @@ export def ShowMenu()
 		title: 'Git',
 	})
 enddef
+
+# 差分のあるファイルをvim-popselectで表示 {{{
+export def PopSelectDiffFiles()
+	var root = systemlist('git rev-parse --show-toplevel')[0]
+	var f = systemlist('git diff --name-only')
+	var items = f->map((_, v) => simplify(root .. '/' .. v))
+	popselect#files#Popup(items, {
+		title: 'Project files',
+		root: root,
+		oncomplete: (item) => {
+			execute 'edit' item.target
+			Gvdiffsplit
+		},
+  })
+enddef
+# }}}
 
 # NOTE: ここに定義するとこのファイルが読み込まれるまで有効にならないけどまぁいいか
 command! -nargs=* GitAdd vimrc#git#Add(<f-args>)

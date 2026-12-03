@@ -82,30 +82,46 @@ popselect#Popup([
 { shortcut: 'u', label: 'Git pull' },
 { shortcut: 'a', label: 'GitAdd -A' },
 { shortcut: 'c', label: 'GitCommit', feedkeys: "GitCommit \<Tab>" },
-{ shortcut: 'A', label: 'Amend', feedkeys: "\<Cmd>call vimrc#git#SetCmdlineForAmend()\<CR>" },
+{ shortcut: 'A', label: 'Amend', fn: SetCmdlineForAmend },
 { shortcut: 'p', label: 'GitPush origin HEAD', wantenter: true},
 { shortcut: 't', label: 'GitTagPush', feedkeys: 'GitTagPush ' },
 { shortcut: 'l', label: 'Git log' },
 { shortcut: 's', label: 'Git status' },
 { shortcut: 'v', label: 'Gvdiffsplit' },
 { shortcut: 'd', label: 'Gdiffsplit' },
+{ shortcut: 'D', label: 'Popselect diff files', fn: PopSelectDiffFiles },
 { shortcut: 'C', label: 'Git checkout %' },
 { shortcut: 'S', label: 'Git restore -staged', feedkeys: 'Git restore -staged ' },
 { shortcut: 'r', label: 'Git reset --soft', wantenter: true},
 { shortcut: 'R', label: 'Git reset --hard', wantenter: true},
-{ shortcut: 'y', label: 'Sync', feedkeys: "\<Cmd>call vimrc#git#Sync()\<CR>\<CR>" },
+{ shortcut: 'y', label: 'Sync', fn: Sync },
 ], {
 oncomplete: (item) => {
 if item->has_key('feedkeys')
 feedkeys($":\<C-u>{item.feedkeys}")
 elseif item->has_key('wantenter')
 feedkeys($":\<C-u>{item.label}")
+elseif item->has_key('fn')
+call item.fn()
 else
 feedkeys($":\<C-u>{item.label}\<CR>")
 endif
 },
 filter_focused: false,
 title: 'Git',
+})
+enddef
+export def PopSelectDiffFiles()
+var a = systemlist('git rev-parse --show-toplevel')[0]
+var f = systemlist('git diff --name-only')
+var b = f->map((_, v) => simplify(a .. '/' .. v))
+popselect#files#Popup(b, {
+title: 'Project files',
+root: a,
+oncomplete: (item) => {
+exe 'edit' item.target
+Gvdiffsplit
+},
 })
 enddef
 com! -nargs=* GitAdd vimrc#git#Add(<f-args>)
