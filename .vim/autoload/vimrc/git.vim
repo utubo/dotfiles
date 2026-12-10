@@ -85,6 +85,7 @@ popselect#Popup([
 { shortcut: 'c', label: 'GitCommit', feedkeys: "GitCommit \<Tab>" },
 { shortcut: 'A', label: 'Amend', fn: SetCmdlineForAmend },
 { shortcut: 'p', label: 'GitPush origin HEAD', wantenter: true},
+{ shortcut: 'P', label: 'Git push --force-lease', wantenter: true},
 { shortcut: 't', label: 'GitTagPush', feedkeys: 'GitTagPush ' },
 { shortcut: 'l', label: 'Git log' },
 { shortcut: 's', label: 'Git status' },
@@ -93,8 +94,8 @@ popselect#Popup([
 { shortcut: 'D', label: 'Popselect diff files', fn: PopSelectDiffFiles },
 { shortcut: 'C', label: 'Git checkout %' },
 { shortcut: 'S', label: 'Git restore -staged', feedkeys: 'Git restore -staged ' },
-{ shortcut: 'r', label: 'Git reset --soft', wantenter: true},
-{ shortcut: 'R', label: 'Git reset --hard', wantenter: true},
+{ shortcut: 'r', label: 'Git rebase -i HEAD~', wantenter: true},
+{ shortcut: 'm', label: 'Git fetch orogin main:main|Git reset --soft main', wantenter: true},
 { shortcut: 'y', label: 'Sync', fn: Sync },
 ], {
 oncomplete: (item) => {
