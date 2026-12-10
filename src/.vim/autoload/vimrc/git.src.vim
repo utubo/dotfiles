@@ -98,8 +98,9 @@ export def ShowMenu()
 		{ shortcut: 'a', label: 'GitAdd -A' },
 		{ shortcut: 'c', label: 'GitCommit', feedkeys: "GitCommit \<Tab>" },
 		{ shortcut: 'A', label: 'Amend', fn: SetCmdlineForAmend },
+		{ shortcut: 'r', label: 'Git rebase -i HEAD~', wantenter: true},
 		{ shortcut: 'p', label: 'GitPush origin HEAD', wantenter: true},
-		{ shortcut: 'P', label: 'Git push --force-lease', wantenter: true},
+		{ shortcut: 'P', label: 'Git push --force-with-lease', wantenter: true},
 		{ shortcut: 't', label: 'GitTagPush', feedkeys: 'GitTagPush ' },
 		{ shortcut: 'l', label: 'Git log' },
 		{ shortcut: 's', label: 'Git status' },
@@ -108,7 +109,6 @@ export def ShowMenu()
 		{ shortcut: 'D', label: 'Popselect diff files', fn: PopSelectDiffFiles },
 		{ shortcut: 'C', label: 'Git checkout %' },
 		{ shortcut: 'S', label: 'Git restore -staged', feedkeys: 'Git restore -staged ' },
-		{ shortcut: 'r', label: 'Git rebase -i HEAD~', wantenter: true},
 		{ shortcut: 'm', label: 'Git fetch orogin main:main|Git reset --soft main', wantenter: true},
 		{ shortcut: 'y', label: 'Sync', fn: Sync },
 	], {
