@@ -109,7 +109,7 @@ export def ShowMenu()
 		{ shortcut: 'D', label: 'Popselect diff files', fn: PopSelectDiffFiles },
 		{ shortcut: 'C', label: 'Git checkout %' },
 		{ shortcut: 'S', label: 'Git restore -staged', feedkeys: 'Git restore -staged ' },
-		{ shortcut: 'm', label: 'Git fetch orogin main:main|Git reset --soft main', wantenter: true},
+		{ shortcut: 'm', label: 'Git fetch origin main:main|Git reset --soft main', wantenter: true},
 		{ shortcut: 'y', label: 'Sync', fn: Sync },
 	], {
 		oncomplete: (item) => {
