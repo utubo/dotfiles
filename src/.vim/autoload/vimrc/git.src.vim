@@ -107,6 +107,7 @@ export def ShowMenu()
 		{ shortcut: 's', label: 'Git status' },
 		{ shortcut: 'v', label: 'Gvdiffsplit' },
 		{ shortcut: 'd', label: 'Gdiffsplit' },
+		{ shortcut: 'G', label: ':G' },
 		{ shortcut: 'D', label: 'Popselect diff files', fn: PopSelectDiffFiles },
 		{ shortcut: 'C', label: 'Git checkout %' },
 		{ shortcut: 'S', label: 'Git restore -staged', feedkeys: 'Git restore -staged ' },
@@ -152,3 +153,7 @@ command! -nargs=1 -complete=customlist,vimrc#git#ConventionalCommits GitAmend vi
 command! -nargs=* GitPush vimrc#git#Push(<f-args>)
 command! -nargs=1 GitTagPush vimrc#git#TagPush(<q-args>)
 
+au vimrc Filetype fugitive {
+	nmap <buffer> <Space>d =
+	au SafeState * ++once normal! 5G
+}

@@ -93,6 +93,7 @@ popselect#Popup([
 { shortcut: 's', label: 'Git status' },
 { shortcut: 'v', label: 'Gvdiffsplit' },
 { shortcut: 'd', label: 'Gdiffsplit' },
+{ shortcut: 'G', label: ':G' },
 { shortcut: 'D', label: 'Popselect diff files', fn: PopSelectDiffFiles },
 { shortcut: 'C', label: 'Git checkout %' },
 { shortcut: 'S', label: 'Git restore -staged', feedkeys: 'Git restore -staged ' },
@@ -132,3 +133,7 @@ com! -nargs=1 -complete=customlist,vimrc#git#ConventionalCommits GitCommit vimrc
 com! -nargs=1 -complete=customlist,vimrc#git#ConventionalCommits GitAmend vimrc#git#Amend(<q-args>)
 com! -nargs=* GitPush vimrc#git#Push(<f-args>)
 com! -nargs=1 GitTagPush vimrc#git#TagPush(<q-args>)
+au vimrc Filetype fugitive {
+nm <buffer> <Space>d =
+au SafeState * ++once normal! 5G
+}
