@@ -135,5 +135,5 @@ com! -nargs=* GitPush vimrc#git#Push(<f-args>)
 com! -nargs=1 GitTagPush vimrc#git#TagPush(<q-args>)
 au vimrc Filetype fugitive {
 nm <buffer> <Space>d =
-au SafeState * ++once normal! 5G
+au SafeState * ++once search('^\(Unstaged\|Staged\|Untracked\)')|normal! zo
 }

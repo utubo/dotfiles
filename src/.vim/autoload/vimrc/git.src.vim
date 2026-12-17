@@ -155,5 +155,5 @@ command! -nargs=1 GitTagPush vimrc#git#TagPush(<q-args>)
 
 au vimrc Filetype fugitive {
 	nmap <buffer> <Space>d =
-	au SafeState * ++once normal! 5G
+	au SafeState * ++once search('^\(Unstaged\|Staged\|Untracked\)') | normal! zo
 }
