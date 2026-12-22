@@ -71,7 +71,8 @@ Ezpack robenkleene/veep.vim <cmd> P # ビジュアルブロックに対してexc
 
 # 🐶🍚
 EzpackLazyLoad
-Ezpack utubo/vim-anypanel
+Ezpack utubo/vim-altkey-in-term   # `<Esc>k`を`<A-k>`
+Ezpack utubo/vim-anypanel         # タブパネルをカスタマイズ
 Ezpack utubo/vim-headtail         # Textobjの先頭や末尾に移動
 Ezpack utubo/vim-hlpairs          # 括弧をハイライト強化版
 Ezpack utubo/vim-minviml          # Vim scriptをminify
@@ -102,7 +103,6 @@ Ezpack utubo/vim-cmdheight0       # cmdheight=0エミュレータ(statuslineに�
 Ezpack utubo/jumpcursor.vim       # jumpcursorのvim対応版
 Ezpack utubo/vim-tablist          # タブ一覧を表示する
 Ezpack utubo/vim-tabpopupmenu     # タブ操作関係のメニュー
-Ezpack utubo/vim-altkey-in-term   # `<Esc>k`を`<A-k>`に(クライアントの設定でAltをそのまま送ればいいので不要)
 
 export def Install()
   ezpack#Install()

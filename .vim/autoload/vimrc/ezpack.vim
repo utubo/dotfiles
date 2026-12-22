@@ -44,6 +44,7 @@ Ezpack sheerun/vim-polyglot
 EzpackInstallToOpt
 Ezpack robenkleene/veep.vim <cmd> P
 EzpackLazyLoad
+Ezpack utubo/vim-altkey-in-term
 Ezpack utubo/vim-anypanel
 Ezpack utubo/vim-headtail
 Ezpack utubo/vim-hlpairs
@@ -70,7 +71,6 @@ Ezpack utubo/vim-cmdheight0
 Ezpack utubo/jumpcursor.vim
 Ezpack utubo/vim-tablist
 Ezpack utubo/vim-tabpopupmenu
-Ezpack utubo/vim-altkey-in-term
 export def Install()
 ezpack#Install()
 enddef
