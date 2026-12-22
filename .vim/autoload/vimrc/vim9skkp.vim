@@ -16,6 +16,9 @@ cands_popup_options: {
 borderchars: ['─', '│', '─', '│', '╭', '╮', '╯', '╰'],
 border: [1, 1, 1, 1],
 },
+main_popup_options: {
+highlight: 'Normal',
+},
 roman_abbrev: {
 ds: 'です',
 ms: 'ます',

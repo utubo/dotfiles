@@ -21,6 +21,9 @@ g:vim9skkp = get(g:, 'vim9skkp', {})->extend({
 		borderchars: ['─', '│', '─', '│', '╭', '╮', '╯', '╰'],
 		border: [1, 1, 1, 1],
 	},
+	main_popup_options: {
+		highlight: 'Normal',
+	},
 	roman_abbrev: {
 		ds: 'です',
 		ms: 'ます',
